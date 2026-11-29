@@ -1,0 +1,7 @@
+.venv/
+.env
+data/raw/
+*.pbix.bak
+.vs/
+bin/
+obj/
