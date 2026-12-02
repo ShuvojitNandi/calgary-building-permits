@@ -45,3 +45,6 @@
   - Closed: Cancelled, Expired, Refused, File Closed, Suspended-Expired
   - Pre-issuance / in review: everything else (Application Received, New, In Review, Pending..., Hold...)
 - **Sector groups (for the growth question):** Housing (Single Family, Two Family, Townhouse, Apartment, Secondary Suites, Additional Dwelling); Commercial and Industrial; Institutional and Government; Accessories (Garage, Swimming Pool, Retaining Wall); Other (General, Special Function Ten, Unspecified). Combined with New vs. Existing work class, this gives categories like new housing and housing renovations.
+
+## Exceptions
+- Community code UND was used for two names: UNIVERSITY DISTRICT (243 permits) and "Undefined" (138 permits). "Undefined" appears to be a placeholder from the source, so it is [treated as Unknown / relabelled as University District, based on the permit coordinates]. DimCommunity went from 308 to 307 rows.

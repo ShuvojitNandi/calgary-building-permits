@@ -48,7 +48,7 @@ BEGIN
             ISNULL(workclassgroup, 'Unknown') AS WorkClassGroup,
             ISNULL(workclassmapped, 'Unknown') AS WorkClassMapped,
             ISNULL(communitycode, 'Unknown') AS CommunityCode,
-            ISNULL(communityname, 'Unknown') AS CommunityName,
+            CASE WHEN communityname = 'Undefined' THEN 'UNIVERSITY DISTRICT' ELSE ISNULL(communityname, 'Unknown') END AS CommunityName,
             TRY_CAST(TRY_CAST(housingunits AS FLOAT) AS INT) AS HousingUnits,
             TRY_CAST(TRY_CAST(estprojectcost AS FLOAT) AS DECIMAL(14,2)) AS EstProjectCost,
             TRY_CAST(TRY_CAST(totalsqft AS FLOAT) AS DECIMAL(12,2)) AS TotalSqFt,

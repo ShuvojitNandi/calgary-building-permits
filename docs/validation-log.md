@@ -30,6 +30,7 @@ Scripts: `sql/01` to `sql/05`
 
 ## Exceptions handled
 - 1 permit was issued before it was applied for, and 28 were completed before they were issued. The rows are kept, and the affected day counts (DaysToIssue, DaysToComplete) are set to NULL so they do not distort the medians.
+- Community code UND was used for two names: UNIVERSITY DISTRICT (243 permits) and "Undefined" (138 permits). "Undefined" appears to be a placeholder from the source, so it is [treated as Unknown / relabelled as University District, based on the permit coordinates]. DimCommunity went from 308 to 307 rows.
 
 ## Notes
 - The load is re-runnable: new dimension values are inserted and permits are upserted by PermitNum.
