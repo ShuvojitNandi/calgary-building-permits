@@ -1,5 +1,3 @@
-USE CalgaryPermits;
-GO
 CREATE TABLE dbo.DimDate (
     [Date] DATE NOT NULL PRIMARY KEY,
     [Year] INT NOT NULL, [Quarter] INT NOT NULL, [MonthNum] INT NOT NULL,

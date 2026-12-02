@@ -1,7 +1,3 @@
-CREATE DATABASE CalgaryPermits;
-GO
-USE CalgaryPermits;
-GO
 CREATE SCHEMA stg;
 GO
 CREATE SCHEMA rpt;

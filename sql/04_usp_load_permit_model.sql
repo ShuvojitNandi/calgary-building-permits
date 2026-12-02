@@ -1,5 +1,3 @@
-USE CalgaryPermits;
-GO
 CREATE OR ALTER PROCEDURE dbo.usp_LoadPermitModel
 AS
 BEGIN

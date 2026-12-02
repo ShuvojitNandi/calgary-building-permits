@@ -1,5 +1,3 @@
-USE CalgaryPermits;
-GO
 DECLARE @start DATE = '2015-01-01', @end DATE = '2030-12-31';
 WITH d AS (
     SELECT @start AS dt

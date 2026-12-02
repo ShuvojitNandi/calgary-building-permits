@@ -1,5 +1,3 @@
-USE CalgaryPermits;
-GO
 -- 1. Row counts (expect 238975 on all three)
 SELECT (SELECT COUNT(*) FROM stg.BuildingPermits) AS StagingRows,
        (SELECT COUNT(DISTINCT permitnum) FROM stg.BuildingPermits) AS StagingDistinctPermits,

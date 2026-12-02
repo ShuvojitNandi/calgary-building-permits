@@ -35,3 +35,4 @@ Scripts: `sql/01` to `sql/05`
 ## Notes
 - The load is re-runnable: new dimension values are inserted and permits are upserted by PermitNum.
 - The CSV is loaded with BULK INSERT during development; SSIS replaces this in the next phase.
+- Azure run matched local.
