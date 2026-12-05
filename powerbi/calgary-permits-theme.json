@@ -1,0 +1,10 @@
+{
+  "name": "Calgary permits",
+  "dataColors": ["#185FA5", "#85B7EB", "#BA7517", "#5F5E5A", "#B4B2A9", "#0C447C", "#854F0B", "#888780"],
+  "background": "#FFFFFF",
+  "foreground": "#2C2C2A",
+  "tableAccent": "#185FA5",
+  "good": "#185FA5",
+  "neutral": "#888780",
+  "bad": "#BA7517"
+}

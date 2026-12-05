@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="AzurePermits">
+  <ConnectionProperties>
+    <Extension>SQL</Extension>
+    <ConnectString>Data Source=snandi.database.windows.net;Initial Catalog=CalgaryPermits</ConnectString>
+    <Prompt>please enter credentials</Prompt>
+  </ConnectionProperties>
+  <DataSourceID>7e285c84-9811-4f99-ab17-1731e75e412a</DataSourceID>
+</RptDataSource>
