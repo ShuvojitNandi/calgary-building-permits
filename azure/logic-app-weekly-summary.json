@@ -1,0 +1,105 @@
+{
+    "definition": {
+        "metadata": {
+            "notes": {}
+        },
+        "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+        "contentVersion": "1.0.0.0",
+        "triggers": {
+            "Recurrence": {
+                "type": "Recurrence",
+                "recurrence": {
+                    "interval": 1,
+                    "frequency": "Week",
+                    "schedule": {
+                        "weekDays": [
+                            "Monday"
+                        ],
+                        "hours": [
+                            8
+                        ],
+                        "minutes": [
+                            0
+                        ]
+                    },
+                    "timeZone": "Central Standard Time"
+                }
+            }
+        },
+        "actions": {
+            "Execute_a_SQL_query_(V2)": {
+                "type": "ApiConnection",
+                "inputs": {
+                    "host": {
+                        "connection": {
+                            "name": "@parameters('$connections')['sql']['connectionId']"
+                        }
+                    },
+                    "method": "post",
+                    "body": {
+                        "query": "SELECT * FROM rpt.WeeklySummary;"
+                    },
+                    "path": "/v2/datasets/@{encodeURIComponent(encodeURIComponent('default'))},@{encodeURIComponent(encodeURIComponent('default'))}/query/sql"
+                },
+                "runAfter": {}
+            },
+            "Row": {
+                "type": "Compose",
+                "inputs": "@first(body('Execute_a_SQL_query_(V2)')?['resultsets']?['Table1'])",
+                "runAfter": {
+                    "Execute_a_SQL_query_(V2)": [
+                        "Succeeded"
+                    ]
+                }
+            },
+            "Send_email_(V2)": {
+                "type": "ApiConnection",
+                "inputs": {
+                    "host": {
+                        "connection": {
+                            "name": "@parameters('$connections')['gmail']['connectionId']"
+                        }
+                    },
+                    "method": "post",
+                    "body": {
+                        "To": "your gmail account",
+                        "Subject": "@{if(greater(coalesce(outputs('Row')?['SpikeRatio'], 0), 1.5), 'Unusual spike: ', '')}Calgary permits weekly summary",
+                        "Body": "<p>Data through <b>@{formatDateTime(outputs('Row')?['DataThrough'], 'MMM d, yyyy')}</b>.</p><ul><li>Permits issued in the last 7 days: <b>@{outputs('Row')?['PermitsLast7Days']}</b></li><li>Usual weekly pace (previous 8 weeks): @{outputs('Row')?['AvgWeeklyPermitsPrior8Weeks']}</li><li>Ratio to usual pace: @{outputs('Row')?['SpikeRatio']}</li><li>Estimated value issued: $@{formatNumber(coalesce(outputs('Row')?['ValueLast7Days'], 0), 'N0')}</li><li>Last pipeline load: @{outputs('Row')?['LastLoadUtc']} UTC</li></ul>"
+                    },
+                    "path": "/v2/Mail"
+                },
+                "runAfter": {
+                    "Row": [
+                        "Succeeded"
+                    ]
+                }
+            }
+        },
+        "outputs": {},
+        "parameters": {
+            "$connections": {
+                "type": "Object",
+                "defaultValue": {}
+            }
+        }
+    },
+    "parameters": {
+        "$connections": {
+            "type": "Object",
+            "value": {
+                "sql": {
+                    "id": "/subscriptions/<subscription id>/providers/Microsoft.Web/locations/canadaeast/managedApis/sql",
+                    "connectionId": "/subscriptions/<subscription id>/resourceGroups/<rule groups>/providers/Microsoft.Web/connections/sql",
+                    "connectionName": "sql",
+                    "connectionProperties": {}
+                },
+                "gmail": {
+                    "id": "/subscriptions/<subscription id>/providers/Microsoft.Web/locations/canadaeast/managedApis/gmail",
+                    "connectionId": "/subscriptions/<subscription id>/resourceGroups/<rule groups>/providers/Microsoft.Web/connections/gmail",
+                    "connectionName": "gmail",
+                    "connectionProperties": {}
+                }
+            }
+        }
+    }
+}

@@ -8,3 +8,7 @@ bin/
 obj/
 codes/
 sql/09_report_reader.sql
+*.rds
+*.rdl.data
+*.user
+*.rsuser
