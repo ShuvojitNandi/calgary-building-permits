@@ -2,7 +2,7 @@
 
 An end-to-end reporting project on the City of Calgary's open building permits data. It pulls 238,975 permits (applied for since 2015) from the city's API, loads them into SQL Server and Azure SQL with SSIS, validates every load, and serves the results through a Power BI dashboard, an Excel workbook, an SSRS report, and a weekly email from Azure Logic Apps.
 
-![Dashboard overview](docs/images/09_powerBI-page-1.png)
+![Dashboard overview](docs/Images/09_powerBI-page-1.png)
 ![azure logic app](docs/Images/04_azure-logic-app.png)
 ![excel summary](docs/Images/06_excel_summary.png)
 ![power bi](docs/Images/13_powerBI-page-5.png)
